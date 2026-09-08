@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Changxun Pan — undergraduate at IIIS, Tsinghua University. Research interests: Vision-Language-Action models, robot learning, embodied AI, and memory for embodied agents." />
+  <meta name="author" content="Changxun Pan" />
+  <title>Changxun Pan</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">Changxun Pan</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#honors">Honors</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">Undergraduate Researcher · Vision-Language-Action · Robot Learning</p>
+        <h1>Changxun Pan</h1>
+        <p class="subtitle">
+          Junior undergraduate in the <strong>Yao Class, IIIS, Tsinghua University</strong>,
+          and a research intern at <strong>Galaxea AI</strong> working with Prof. Hang Zhao.
+        </p>
+        <p class="hero-text">
+          I am interested in building embodied agents that can reason over long temporal horizons.
+          My current work focuses on <strong>memory-augmented Vision-Language-Action models</strong>,
+          with earlier work on large-scale robot-data supervision for G0.5.
+        </p>
+
+        <div class="links">
+          <a class="button primary" href="assets/Changxun_Pan_CV.pdf">CV</a>
+          <a class="button" href="mailto:pancx24@mails.tsinghua.edu.cn">Email</a>
+          <a class="button" href="https://github.com/CXP-2024/" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="button" href="https://arxiv.org/abs/2608.11739" target="_blank" rel="noreferrer">G0.5</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Quick profile">
+        <div class="monogram" aria-hidden="true">CP</div>
+        <div>
+          <div class="meta-label">Affiliation</div>
+          <div class="meta-value">IIIS, Tsinghua University</div>
+        </div>
+        <div>
+          <div class="meta-label">Current role</div>
+          <div class="meta-value">Research Intern, Galaxea AI</div>
+        </div>
+        <div>
+          <div class="meta-label">Research</div>
+          <div class="meta-value">VLA · Memory · Robot Learning</div>
+        </div>
+        <div>
+          <div class="meta-label">Location</div>
+          <div class="meta-value">Beijing, China</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="section container">
+      <div class="section-heading">
+        <span>01</span>
+        <h2>About</h2>
+      </div>
+      <div class="section-body prose">
+        <p>
+          I am a B.Eng. student in Computer Science and Technology in the
+          <strong>Yao Class, Institute for Interdisciplinary Information Sciences (IIIS),
+          Tsinghua University</strong>, expected to graduate in 2028.
+        </p>
+        <p>
+          Since January 2026, I have been a research intern at <strong>Galaxea AI</strong>,
+          working directly with <strong>Prof. Hang Zhao</strong>. I first contributed to
+          scalable visual and geometric supervision pipelines for robot pretraining data.
+          I am now exploring memory mechanisms for long-horizon VLA policies.
+        </p>
+      </div>
+    </section>
+
+    <section id="research" class="section container">
+      <div class="section-heading">
+        <span>02</span>
+        <h2>Research</h2>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-topline">
+            <span class="tag">Ongoing Research</span>
+            <span class="date">2026 — Present</span>
+          </div>
+          <h3>Memory-Augmented VLA Models for Long-Horizon Manipulation</h3>
+          <p>
+            I am studying recurrent latent memory for embodied policies, with the goal of
+            retaining task-relevant historical information without requiring expensive
+            backpropagation through long trajectories.
+          </p>
+          <ul>
+            <li>
+              Exploring mid-layer hidden representations as compact memory tokens that are
+              adapted and carried into the next policy inference step.
+            </li>
+            <li>
+              Investigating a memory-bank training scheme that supports random-sample training
+              while avoiding full BPTT across episodes.
+            </li>
+            <li>
+              Using G0.5 as the backbone and evaluating memory-dependent behavior with
+              RMBench, MIKASA, and RoboMME.
+            </li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-topline">
+            <span class="tag">Galaxea AI · G0.5</span>
+            <span class="date">Jan. 2026 — Present</span>
+          </div>
+          <h3>Large-Scale Robot Data Supervision</h3>
+          <p>
+            I worked on scalable object-centric and geometric supervision pipelines used to
+            enrich robot pretraining data for G0.5.
+          </p>
+          <ul>
+            <li>
+              Built a two-stage bounding-box pipeline: task-relevant keyframe boxes from
+              language-model prompting, followed by temporal propagation with SAM 3.
+            </li>
+            <li>
+              Parallelized language-model inference across workers and mask propagation across
+              multiple GPUs, enabling throughput to scale efficiently with compute.
+            </li>
+            <li>
+              Investigated multimodal point-prediction and tracking approaches for 2D motion
+              traces, then developed a substantially faster URDF-based solution.
+            </li>
+            <li>
+              Generated three-view 2D trajectories of dual-arm gripper/end-effector points for
+              R1 Lite and R1 Pro embodiments using kinematic projection, with GPU acceleration
+              for parallelizable components.
+            </li>
+            <li>
+              These pipelines were applied to nearly <strong>10,000 hours</strong> of robot data
+              for pretraining; I directly validated quality and reliability on several hundred
+              hours of data.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="publications" class="section container">
+      <div class="section-heading">
+        <span>03</span>
+        <h2>Publications</h2>
+      </div>
+
+      <article class="publication">
+        <div class="pub-year">2026</div>
+        <div>
+          <h3>
+            <a href="https://arxiv.org/abs/2608.11739" target="_blank" rel="noreferrer">
+              G0.5: One Autoregressive Stream for Robot Reasoning and Action
+            </a>
+          </h3>
+          <p class="authors">
+            Yicheng Liu, Zibin Dong, Baijun Ye, …, <strong>Changxun Pan</strong>, …, Hang Zhao
+          </p>
+          <p class="venue">arXiv preprint, 2026</p>
+          <p class="pub-note">
+            Contributor to annotation &amp; supplemental data and policy evaluation / benchmarking.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section id="honors" class="section container">
+      <div class="section-heading">
+        <span>04</span>
+        <h2>Honors &amp; Education</h2>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h3 class="mini-heading">Education</h3>
+          <div class="timeline-item">
+            <div>
+              <strong>Tsinghua University</strong><br />
+              Yao Class, IIIS<br />
+              B.Eng. in Computer Science and Technology
+            </div>
+            <div class="timeline-date">2024 — 2028<br /><span>expected</span></div>
+          </div>
+
+          <h3 class="mini-heading skills-heading">Selected Coursework</h3>
+          <p class="compact">
+            Machine Learning · Natural Language Processing · Computer Vision ·
+            Advanced Computer Graphics · Large Language Model Applications ·
+            Multimodal Machine Learning
+          </p>
+        </div>
+
+        <div>
+          <h3 class="mini-heading">Honors</h3>
+          <div class="honor">
+            <span>Chinese Physics Olympiad — National Gold Medal, ranked 25th nationally</span>
+            <time>2023</time>
+          </div>
+          <div class="honor">
+            <span>National Encouragement Scholarship</span>
+            <time>2025</time>
+          </div>
+          <div class="honor">
+            <span>Tsinghua University Comprehensive Excellence Scholarship</span>
+            <time>2025</time>
+          </div>
+
+          <h3 class="mini-heading skills-heading">Skills</h3>
+          <p class="compact">
+            <strong>Programming:</strong> Python, C++<br />
+            <strong>ML:</strong> PyTorch<br />
+            <strong>Tools:</strong> Git, Linux
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>© 2026 Changxun Pan</span>
+    <span>Last updated September 2026</span>
+  </footer>
+</body>
+</html>
