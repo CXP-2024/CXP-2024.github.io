@@ -64,15 +64,24 @@ h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp
   box-shadow: 0 12px 40px rgba(26, 42, 56, 0.055);
 }
 .profile-photo {
+  position: relative;
+  overflow: hidden;
   display: block;
   width: 220px;
   height: 220px;
   max-width: 100%;
-  object-fit: cover;
-  object-position: center 28%;
   border-radius: 12px;
   margin: 0 auto 18px;
   background: var(--accent-soft);
+}
+.profile-photo img {
+  /* Show a 540px square around the upper body in the 1706px original. */
+  position: absolute;
+  width: 315.926%;
+  max-width: none;
+  height: auto;
+  left: -150%;
+  top: -29.63%;
 }
 .profile-meta { padding: 0 4px 2px; }
 .meta-block + .meta-block { margin-top: 12px; }
