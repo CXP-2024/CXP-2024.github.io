@@ -1,0 +1,112 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[letterpaper, top=0.60in, bottom=0.58in, left=0.70in, right=0.70in]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[explicit]{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{linkblue}{HTML}{004B8D}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  linkcolor=linkblue,
+  pdftitle={Changxun Pan - Curriculum Vitae},
+  pdfauthor={Changxun Pan},
+  pdfsubject={Research CV}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.06}
+
+% Match user's original Sep 2026 CV style: classic black bold headings + thin rule
+\titleformat{\section}
+  {\large\bfseries}
+  {}{0pt}{#1}[\vspace{1.5pt}{\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{9.5pt}{5pt}
+
+\setlist[itemize]{
+  leftmargin=1.35em,
+  itemsep=2.5pt,
+  parsep=0pt,
+  topsep=3pt,
+  partopsep=0pt
+}
+
+\newcommand{\cvrow}[2]{\noindent #1\hfill #2\par}
+
+\begin{document}
+
+% ==================== HEADER ====================
+\begin{center}
+  {\LARGE\bfseries Changxun Pan}\\[4pt]
+  {\normalsize Yao Class, Institute for Interdisciplinary Information Sciences (IIIS), Tsinghua University}\\[2.5pt]
+  {\normalsize
+    \href{mailto:pancx24@mails.tsinghua.edu.cn}{pancx24@mails.tsinghua.edu.cn}
+    \;\;$\cdot$\;\;
+    \href{https://changxunpan.com}{changxunpan.com}
+    \;\;$\cdot$\;\;
+    \href{https://github.com/CXP-2024}{github.com/CXP-2024}
+  }
+\end{center}
+\vspace{2pt}
+
+% ==================== RESEARCH INTERESTS ====================
+\section{Research Interests}
+{\small Robot learning; world models and model-based control; 3D generation and 3D diffusion; visual generation.}
+
+% ==================== EDUCATION ====================
+\section{Education}
+\cvrow{\textbf{Tsinghua University, Beijing}}{Sept.\ 2024 -- Jul.\ 2028 (expected)}
+\cvrow{B.Eng.\ in Computer Science and Technology, Yao Class, IIIS}{}
+
+% ==================== RESEARCH EXPERIENCE ====================
+\section{Research Experience}
+\cvrow{\textbf{Galaxea AI}}{Jan.\ 2026 -- Present}
+\cvrow{Research Intern, Robot Learning}{Mentor: Prof.\ Hang Zhao}
+
+\vspace{4pt}
+\cvrow{\textbf{Cross-Embodiment Trajectory Tracking for Low-Cost Robot Arms}}{\textit{Manuscript in preparation (Sept.\ 2026 -- Present)}}
+\begin{itemize}
+  \item Built a GPU retargeting pipeline over \textbf{35,000+ arm-hours} of cross-embodiment teleoperation data via batched Levenberg--Marquardt optimization with custom block-pentadiagonal Cholesky \textbf{Triton GPU kernels} ($\sim$700$\times$ real time), used to pretrain a dynamics world model and history encoder with zero real-robot dynamics data.
+  \item Paired the world model with a 50\,Hz Gauss--Newton RTI-MPC controller (0.72\,ms median CPU solve) and online RLS payload/friction estimation, outperforming PPO in simulation (\textbf{0.842 vs.\ 0.742}) and across three physical 6-DoF arms (\textbf{120/120} runs, \textbf{2.5 vs.\ 12.1\,mrad} joint RMSE, \textbf{44\% lower} fast end-effector error; $\sim$80 GPU-hours transfer to a second arm).
+\end{itemize}
+
+\vspace{4.5pt}
+\cvrow{\textbf{G0.5 -- Large-Scale Object-Centric \& Geometric Data Supervision}}{\textit{Jan.\ 2026 -- Aug.\ 2026}}
+\begin{itemize}
+  \item Contributed to the data-centric development of \textbf{G0.5} by building object-centric (LLM keyframe prompting + multi-GPU SAM\,3 propagation) and geometric (\textbf{URDF kinematic projection} for three-view 2D dual-arm traces on R1 Lite and R1 Pro) supervision pipelines applied to \textbf{nearly 10,000 hours of robot data}.
+  \item Directly validated supervision quality and reliability on several hundred hours, with independent CPU/API parallelism and multi-GPU PyTorch DDP scaling supporting both VLA pretraining and VLM VQA supervision.
+\end{itemize}
+
+% ==================== PREPRINT ====================
+\section{Preprint}
+\cvrow{\textbf{\href{https://arxiv.org/abs/2608.11739}{G0.5: One Autoregressive Stream for Robot Reasoning and Action}}}{\textit{arXiv:2608.11739, 2026}}
+\noindent Yicheng Liu, Zibin Dong, Baijun Ye, \ldots, \textbf{Changxun Pan}, \ldots, Hang Zhao
+
+% ==================== OPEN-SOURCE PROJECTS ====================
+\section{Open-Source Projects}
+\begin{itemize}
+  \item \textbf{\href{https://github.com/CXP-2024/gpt-anime-denoise}{gpt-anime-denoise}} {\small(390+ stars)}: Structure-preserving post-processing tool removing GPT-generated image artifacts via Real-ESRGAN restoration and GPU $L_0$ gradient smoothing.
+  \item \textbf{\href{https://github.com/CXP-2024/cxp-character-forge}{cxp-character-forge}} {\small(100+ stars)}: End-to-end 3D character asset workflow from a single illustration to animatable Blender/MMD models (mesh generation, re-texturing, Houdini cloth simulation, and toon rendering).
+\end{itemize}
+
+% ==================== HONORS & AWARDS ====================
+\section{Honors \& Awards}
+\cvrow{\textbf{Chinese Physics Olympiad (CPhO), National Training Team and Gold Medal} -- ranked 25th nationally}{2023}
+\cvrow{Tsinghua University Comprehensive Excellence Scholarship}{2025}
+\cvrow{National Encouragement Scholarship}{2025}
+
+% ==================== SELECTED COURSEWORK & SKILLS ====================
+\section{Selected Coursework \& Skills}
+\noindent\textbf{Coursework:} Advanced Computer Graphics; Computer Vision; Embodied AI; Machine Learning; Multimodal Machine Learning; Natural Language Processing; Large Language Model Applications.\\[3pt]
+\noindent\textbf{Programming \& Tools:} Python, C++, Triton (custom GPU kernels), PyTorch, Git, Linux; multi-GPU training and data processing with PyTorch DDP; MuJoCo, Blender, Houdini, ComfyUI.
+
+\end{document}

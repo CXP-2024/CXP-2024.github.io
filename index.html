@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Changxun Pan — undergraduate at IIIS, Tsinghua University. Research interests: Vision-Language-Action models, robot learning, embodied AI, and memory for embodied agents." />
+  <meta name="description" content="Changxun Pan — undergraduate at IIIS, Tsinghua University. Research interests: robot learning, model-based control, 3D generation and 3D diffusion, and multimodal learning." />
   <meta name="author" content="Changxun Pan" />
   <title>Changxun Pan</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -17,6 +17,7 @@
       <nav class="nav" aria-label="Primary navigation">
         <a href="#about">About</a>
         <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
         <a href="#publications">Publications</a>
         <a href="#honors">Honors</a>
       </nav>
@@ -26,20 +27,22 @@
   <main id="top">
     <section class="hero container">
       <div class="hero-copy">
-        <p class="eyebrow">Undergraduate Researcher · Vision-Language-Action · Robot Learning</p>
+        <p class="eyebrow">Undergraduate Researcher · Robot Learning · 3D Generation</p>
         <h1>Changxun Pan</h1>
         <p class="subtitle">
           Junior undergraduate in the <strong>Yao Class, IIIS, Tsinghua University</strong>,
           and a research intern at <strong>Galaxea AI</strong> working with Prof. Hang Zhao.
         </p>
         <p class="hero-text">
-          I am interested in embodied agents that can reason and act over long temporal horizons.
-          My current work focuses on <strong>memory-augmented Vision-Language-Action models</strong>,
+          I work on scalable robot learning and control, with a growing research focus on
+          <strong>3D generation and 3D diffusion</strong>. My current project develops
+          <strong>cross-embodiment world-model trajectory tracking</strong> for low-cost manipulators,
           following earlier work on large-scale robot-data supervision for G0.5.
         </p>
 
         <div class="links">
           <a class="button primary" href="cv.html">CV</a>
+          <a class="button" href="assets/Changxun_Pan_CV.pdf" target="_blank" rel="noreferrer">CV (PDF)</a>
           <a class="button" href="mailto:pancx24@mails.tsinghua.edu.cn">Email</a>
           <a class="button" href="https://github.com/CXP-2024/" target="_blank" rel="noreferrer">GitHub</a>
           <a class="button" href="https://arxiv.org/abs/2608.11739" target="_blank" rel="noreferrer">G0.5</a>
@@ -68,7 +71,7 @@
           </div>
           <div class="meta-block">
             <div class="meta-label">Research</div>
-            <div class="meta-value">VLA · Memory · Robot Learning</div>
+            <div class="meta-value">Robot Learning · 3D Generation · Control</div>
           </div>
           <div class="meta-block">
             <div class="meta-label">Location</div>
@@ -92,8 +95,9 @@
         <p>
           Since January 2026, I have been a research intern at <strong>Galaxea AI</strong>,
           working directly with <strong>Prof. Hang Zhao</strong>. I first worked on scalable
-          visual and geometric supervision for robot pretraining data, and I am now exploring
-          memory mechanisms for long-horizon VLA policies.
+          visual and geometric supervision for robot pretraining data, and I am currently working
+          on cross-embodiment trajectory tracking via pretrained dynamics world models and
+          real-time model-based control, while expanding into 3D generative modeling and 3D diffusion.
         </p>
       </div>
     </section>
@@ -107,27 +111,36 @@
       <div class="cards">
         <article class="card current-research">
           <div class="card-topline">
-            <span class="tag">Current Research</span>
-            <span class="date">2026 — Present</span>
+            <span class="tag">Current Research · Manuscript in Preparation</span>
+            <span class="date">Sept. 2026 — Present</span>
           </div>
-          <h3>Memory-Augmented VLA Models for Long-Horizon Manipulation</h3>
+          <h3>Scalable Cross-Embodiment Trajectory Tracking for Low-Cost Robot Arms</h3>
           <p>
-            I am exploring recurrent latent memory for embodied policies: using informative
-            mid-layer hidden representations as compact memory that can be carried across policy
-            inference steps while keeping training scalable.
+            Developing a scalable pipeline that turns large-scale cross-embodiment teleoperation
+            data into a precise real-time tracking controller for low-cost manipulators with
+            flexible joints, breakaway friction, and noisy delayed sensors.
           </p>
           <ul>
             <li>
-              Extract mid-layer hidden states, transform them through an adapter, and feed the
-              resulting memory tokens into the next policy step.
+              Built a GPU cross-embodiment retargeting pipeline converting
+              <strong>35,000+ arm-hours</strong> of teleoperation data into fingertip-consistent
+              joint trajectories via batched Levenberg–Marquardt optimization with analytic
+              FK/Jacobians and custom block-pentadiagonal Cholesky <strong>Triton GPU kernels</strong> (~700× real time).
             </li>
             <li>
-              Investigate an epoch-versioned memory bank that supports random-sample training
-              without full backpropagation through time across long episodes.
+              Pretrained a dynamics world model on retargeted trajectories and adapted it with a
+              history encoder on calibrated simulated hardware-like arms (without real-robot
+              dynamics data in world-model training), paired at run time with a 50 Hz
+              real-time-iteration Gauss–Newton MPC controller (<strong>0.72 ms</strong> median CPU
+              solve) and online RLS payload/friction estimators.
             </li>
             <li>
-              Use G0.5 as the backbone and study memory-dependent manipulation with RMBench,
-              MIKASA, and RoboMME; the project is still at an early experimental stage.
+              Outperformed PPO tracking policies across a 1,500-case simulated benchmark
+              (<strong>0.842 vs. 0.742</strong> nominal; <strong>0.764 vs. 0.687</strong> under
+              domain randomization) and on three physical 6-DoF arms—completing
+              <strong>120/120</strong> real runs with ~5× lower joint error
+              (<strong>2.5 vs. 12.1 mrad</strong>) and <strong>44% lower</strong> fast
+              end-effector error, while transferring pretraining to a second arm model in ~80 GPU-hours.
             </li>
           </ul>
         </article>
@@ -167,9 +180,48 @@
       </div>
     </section>
 
-    <section id="publications" class="section container">
+    <section id="projects" class="section container">
       <div class="section-heading">
         <span>03</span>
+        <h2>Open-Source Projects</h2>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-topline">
+            <span class="tag">Open Source · 390+ Stars</span>
+            <span class="date">2026</span>
+          </div>
+          <h3>gpt-anime-denoise</h3>
+          <p>
+            Structure-preserving post-processing tool removing GPT-generated image artifacts
+            via Real-ESRGAN restoration and GPU L0 gradient smoothing.
+          </p>
+          <div class="card-actions">
+            <a href="https://github.com/CXP-2024/gpt-anime-denoise" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-topline">
+            <span class="tag">Open Source · 100+ Stars</span>
+            <span class="date">2026</span>
+          </div>
+          <h3>cxp-character-forge</h3>
+          <p>
+            End-to-end 3D character asset workflow from a single illustration to animatable
+            Blender/MMD models (mesh generation, re-texturing, Houdini cloth simulation, and toon rendering).
+          </p>
+          <div class="card-actions">
+            <a href="https://github.com/CXP-2024/cxp-character-forge" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="publications" class="section container">
+      <div class="section-heading">
+        <span>04</span>
         <h2>Publications</h2>
       </div>
 
@@ -194,7 +246,7 @@
 
     <section id="honors" class="section container">
       <div class="section-heading">
-        <span>04</span>
+        <span>05</span>
         <h2>Honors &amp; Education</h2>
       </div>
 
@@ -212,32 +264,32 @@
 
           <h3 class="mini-heading skills-heading">Selected Coursework</h3>
           <p class="compact">
-            Machine Learning · Natural Language Processing · Computer Vision ·
-            Advanced Computer Graphics · Large Language Model Applications ·
-            Multimodal Machine Learning
+            Advanced Computer Graphics · Computer Vision ·
+            Embodied AI · Machine Learning ·
+            Multimodal Machine Learning · Natural Language Processing ·
+            Large Language Model Applications
           </p>
         </div>
 
         <div>
           <h3 class="mini-heading">Honors</h3>
           <div class="honor">
-            <span>Chinese Physics Olympiad — National Gold Medal, ranked 25th nationally</span>
+            <span>Chinese Physics Olympiad (CPhO), National Training Team and Gold Medal — ranked 25th nationally</span>
             <time>2023</time>
-          </div>
-          <div class="honor">
-            <span>National Encouragement Scholarship</span>
-            <time>2025</time>
           </div>
           <div class="honor">
             <span>Tsinghua University Comprehensive Excellence Scholarship</span>
             <time>2025</time>
           </div>
+          <div class="honor">
+            <span>National Encouragement Scholarship</span>
+            <time>2025</time>
+          </div>
 
           <h3 class="mini-heading skills-heading">Skills</h3>
           <p class="compact">
-            <strong>Programming:</strong> Python, C++<br />
-            <strong>ML:</strong> PyTorch<br />
-            <strong>Tools:</strong> Git, Linux
+            <strong>Programming &amp; GPU:</strong> Python, C++, Triton (custom GPU kernels)<br />
+            <strong>ML &amp; Tools:</strong> PyTorch (DDP), Git, Linux, MuJoCo, Blender, Houdini, ComfyUI
           </p>
         </div>
       </div>
@@ -246,7 +298,7 @@
 
   <footer class="footer container">
     <span>© 2026 Changxun Pan</span>
-    <span>Last updated September 2026</span>
+    <span>Last updated December 2026</span>
   </footer>
 </body>
 </html>

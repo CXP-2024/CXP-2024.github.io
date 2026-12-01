@@ -6,7 +6,7 @@
   <title>Changxun Pan — CV</title>
   <link rel="stylesheet" href="styles.css" />
   <style>
-    .cv-page{max-width:900px;margin:0 auto;padding:64px 24px 80px}.cv-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:42px}.cv-head h1{font-size:3rem}.cv-contact{text-align:right;color:var(--muted)}.cv-section{padding:28px 0;border-top:1px solid var(--line)}.cv-section h2{font-family:Georgia,"Times New Roman",serif;margin:0 0 18px;font-size:1.35rem}.cv-item{margin-bottom:24px}.cv-row{display:flex;justify-content:space-between;gap:24px}.cv-muted{color:var(--muted)}.cv-item ul{margin:10px 0 0;padding-left:20px}.back{display:inline-block;margin-bottom:28px;text-decoration:none}@media(max-width:650px){.cv-head,.cv-row{flex-direction:column}.cv-contact{text-align:left}.cv-head h1{font-size:2.4rem}}
+    .cv-page{max-width:900px;margin:0 auto;padding:64px 24px 80px}.cv-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:42px}.cv-head h1{font-size:3rem}.cv-contact{text-align:right;color:var(--muted)}.cv-section{padding:28px 0;border-top:1px solid var(--line)}.cv-section h2{font-family:Georgia,"Times New Roman",serif;margin:0 0 18px;font-size:1.35rem}.cv-item{margin-bottom:24px}.cv-item:last-child{margin-bottom:0}.cv-row{display:flex;justify-content:space-between;gap:24px}.cv-muted{color:var(--muted)}.cv-item ul{margin:10px 0 0;padding-left:20px}.back{display:inline-block;margin-bottom:28px;text-decoration:none}@media(max-width:650px){.cv-head,.cv-row{flex-direction:column}.cv-contact{text-align:left}.cv-head h1{font-size:2.4rem}}
   </style>
 </head>
 <body>
@@ -19,13 +19,14 @@
       </div>
       <div class="cv-contact">
         <a href="mailto:pancx24@mails.tsinghua.edu.cn">pancx24@mails.tsinghua.edu.cn</a><br/>
-        <a href="https://github.com/CXP-2024/">github.com/CXP-2024</a>
+        <a href="https://github.com/CXP-2024/">github.com/CXP-2024</a><br/>
+        <a href="assets/Changxun_Pan_CV.pdf">Download PDF</a>
       </div>
     </div>
 
     <section class="cv-section">
       <h2>Research Interests</h2>
-      <p>Vision-Language-Action Models, Robot Learning, Memory for Embodied Agents, Multimodal Learning</p>
+      <p>Robot Learning, World Models &amp; Model-Based Control, 3D Generation &amp; 3D Diffusion, and Visual Generation</p>
     </section>
 
     <section class="cv-section">
@@ -36,42 +37,48 @@
     <section class="cv-section">
       <h2>Research Experience</h2>
       <div class="cv-item">
-        <div class="cv-row"><div><strong>Galaxea AI — Research Intern</strong><br/><span class="cv-muted">Advisor: Prof. Hang Zhao</span></div><div class="cv-muted">Jan. 2026 — Present</div></div>
+        <div class="cv-row"><div><strong>Scalable Cross-Embodiment Trajectory Tracking for Low-Cost Robot Arms</strong><br/><span class="cv-muted">Research Intern, Galaxea AI · Advisor: Prof. Hang Zhao · Manuscript in preparation</span></div><div class="cv-muted">Sept. 2026 — Present</div></div>
         <ul>
-          <li>Contributed to large-scale object-centric and geometric supervision for G0.5 robot pretraining data.</li>
-          <li>Built a two-stage bounding-box pipeline using language-model prompting for task-relevant keyframes and SAM 3 for temporal propagation.</li>
-          <li>Parallelized language-model inference across workers and mask propagation across multiple GPUs for efficient scaling.</li>
-          <li>Investigated multimodal point-prediction and tracking approaches for 2D motion traces, then developed a faster URDF-based solution.</li>
-          <li>Generated three-view 2D trajectories of dual-arm gripper/end-effector points for R1 Lite and R1 Pro using kinematic projection and GPU acceleration.</li>
-          <li>The pipelines were applied to nearly 10,000 hours of robot data for pretraining; directly validated quality and reliability on several hundred hours.</li>
+          <li>Built a GPU cross-embodiment retargeting pipeline converting 35,000+ arm-hours of teleoperation data into fingertip-consistent joint trajectories via batched Levenberg–Marquardt optimization with analytic FK/Jacobians and custom block-pentadiagonal Cholesky Triton GPU kernels (~700× real time on one GPU).</li>
+          <li>Pretrained a dynamics world model on retargeted trajectories and adapted it with a history encoder on calibrated simulated arms (zero real-robot dynamics data in training); replaced runtime policy inference with a 50 Hz Gauss–Newton RTI-MPC controller (0.72 ms median CPU solve) and online RLS payload/friction estimation.</li>
+          <li>Outperformed PPO tracking baselines in simulation (0.842 vs. 0.742 nominal; 0.764 vs. 0.687 under domain randomization over 1,500 cases) and on three physical 6-DoF arms—120/120 runs completed, ~5× lower joint RMSE (2.5 vs. 12.1 mrad), and 44% lower fast end-effector error; scaled pretraining to a second arm model in ~80 GPU-hours.</li>
         </ul>
       </div>
       <div class="cv-item">
-        <div class="cv-row"><div><strong>Memory-Augmented VLA Models for Long-Horizon Manipulation</strong></div><div class="cv-muted">2026 — Present</div></div>
+        <div class="cv-row"><div><strong>Large-Scale Geometric &amp; Object-Centric Supervision for G0.5</strong><br/><span class="cv-muted">Research Intern, Galaxea AI · Advisor: Prof. Hang Zhao</span></div><div class="cv-muted">Jan. 2026 — Aug. 2026</div></div>
         <ul>
-          <li>Exploring recurrent mid-layer latent memory, where adapted hidden representations are carried forward as memory tokens for the next policy inference.</li>
-          <li>Investigating a memory-bank training scheme that supports random sampling while avoiding full BPTT across long episodes.</li>
-          <li>Current experiments use G0.5 as the backbone and memory-oriented benchmarks including RMBench, MIKASA, and RoboMME.</li>
+          <li>Built a parallelized two-stage bounding-box pipeline (LLM keyframe prompting + multi-GPU SAM 3 temporal propagation) and a GPU-accelerated URDF kinematic projection pipeline producing three-view 2D dual-arm trajectories for R1 Lite and R1 Pro.</li>
+          <li>Applied both pipelines to nearly 10,000 hours of robot pretraining data and directly validated supervision quality on several hundred hours; auxiliary data also supported VQA-style VLM training.</li>
         </ul>
       </div>
     </section>
 
     <section class="cv-section">
       <h2>Preprint</h2>
-      <div><strong><a href="https://arxiv.org/abs/2608.11739">G0.5: One Autoregressive Stream for Robot Reasoning and Action</a></strong><br/>Yicheng Liu, Zibin Dong, Baijun Ye, …, <strong>Changxun Pan</strong>, …, Hang Zhao<br/><span class="cv-muted">arXiv preprint, 2026</span></div>
+      <div><strong><a href="https://arxiv.org/abs/2608.11739">G0.5: One Autoregressive Stream for Robot Reasoning and Action</a></strong><br/>Yicheng Liu, Zibin Dong, Baijun Ye, …, <strong>Changxun Pan</strong>, …, Hang Zhao<br/><span class="cv-muted">arXiv preprint, 2026 · Contribution: annotation &amp; supplemental data; policy evaluation &amp; benchmarking.</span></div>
     </section>
 
     <section class="cv-section">
-      <h2>Honors & Awards</h2>
-      <div class="cv-row"><span>Chinese Physics Olympiad — National Gold Medal, ranked 25th nationally</span><span class="cv-muted">2023</span></div>
-      <div class="cv-row"><span>National Encouragement Scholarship</span><span class="cv-muted">2025</span></div>
+      <h2>Open-Source Projects</h2>
+      <div class="cv-item">
+        <ul>
+          <li><strong><a href="https://github.com/CXP-2024/gpt-anime-denoise">gpt-anime-denoise</a></strong> <span class="cv-muted">(390+ stars)</span>: Structure-preserving post-processing tool removing GPT-generated image artifacts via Real-ESRGAN restoration and GPU L0 gradient smoothing.</li>
+          <li><strong><a href="https://github.com/CXP-2024/cxp-character-forge">cxp-character-forge</a></strong> <span class="cv-muted">(100+ stars)</span>: End-to-end 3D character asset workflow from a single illustration to animatable Blender/MMD models (mesh generation, re-texturing, Houdini cloth simulation, and toon rendering).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Honors &amp; Awards</h2>
+      <div class="cv-row"><span>Chinese Physics Olympiad (CPhO), National Training Team and Gold Medal — ranked 25th nationally</span><span class="cv-muted">2023</span></div>
       <div class="cv-row"><span>Tsinghua University Comprehensive Excellence Scholarship</span><span class="cv-muted">2025</span></div>
+      <div class="cv-row"><span>National Encouragement Scholarship</span><span class="cv-muted">2025</span></div>
     </section>
 
     <section class="cv-section">
-      <h2>Selected Coursework & Skills</h2>
-      <p><strong>Coursework:</strong> Machine Learning, Natural Language Processing, Computer Vision, Advanced Computer Graphics, Large Language Model Applications, Multimodal Machine Learning</p>
-      <p><strong>Programming:</strong> Python, C++ &nbsp;·&nbsp; <strong>ML:</strong> PyTorch &nbsp;·&nbsp; <strong>Tools:</strong> Git, Linux</p>
+      <h2>Selected Coursework &amp; Skills</h2>
+      <p><strong>Coursework:</strong> Advanced Computer Graphics, Computer Vision, Embodied AI, Machine Learning, Multimodal Machine Learning, Natural Language Processing, Large Language Model Applications</p>
+      <p><strong>Programming &amp; Tools:</strong> Python, C++, Triton (custom GPU kernels), PyTorch, Git, Linux; multi-GPU training and data processing with PyTorch DDP; MuJoCo, Blender, Houdini, ComfyUI</p>
     </section>
   </main>
 </body>
