@@ -7,7 +7,7 @@
   <meta name="author" content="Changxun Pan" />
   <title>Changxun Pan</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=portrait-20260909" />
+  <link rel="stylesheet" href="styles.css?v=avatar-20261201" />
 </head>
 
 <body>
@@ -17,9 +17,9 @@
       <nav class="nav" aria-label="Primary navigation">
         <a href="#about">About</a>
         <a href="#research">Research</a>
-        <a href="#projects">Projects</a>
         <a href="#publications">Publications</a>
         <a href="#honors">Honors</a>
+        <a href="#projects">Projects</a>
       </nav>
     </div>
   </header>
@@ -27,15 +27,15 @@
   <main id="top">
     <section class="hero container">
       <div class="hero-copy">
-        <p class="eyebrow">Undergraduate Researcher · Robot Learning · 3D Generation</p>
+        <p class="eyebrow">Undergraduate Researcher · Robot Learning · Model-Based Control</p>
         <h1>Changxun Pan</h1>
         <p class="subtitle">
           Junior undergraduate in the <strong>Yao Class, IIIS, Tsinghua University</strong>,
           and a research intern at <strong>Galaxea AI</strong> working with Prof. Hang Zhao.
         </p>
         <p class="hero-text">
-          I work on scalable robot learning and control, with a growing research focus on
-          <strong>3D generation and 3D diffusion</strong>. My current project develops
+          I work on scalable robot learning and model-based control, and I am also interested in
+          3D generation and 3D diffusion. My current work focuses on
           <strong>cross-embodiment world-model trajectory tracking</strong> for low-cost manipulators,
           following earlier work on large-scale robot-data supervision for G0.5.
         </p>
@@ -50,15 +50,31 @@
       </div>
 
       <aside class="profile-card" aria-label="Quick profile">
-        <div class="profile-photo">
-        <img
-          src="assets/portrait-original.jpg"
-          alt="Changxun Pan"
-          width="1706"
-          height="1280"
-          loading="eager"
-          decoding="async"
-        />
+        <div class="profile-photo" id="profile-photo">
+          <div class="photo-flipper">
+            <div class="photo-face photo-face-front">
+              <img
+                src="assets/avatar-portrait.jpg"
+                alt="Changxun Pan"
+                width="1024"
+                height="1024"
+                loading="eager"
+                decoding="async"
+                draggable="false"
+              />
+            </div>
+            <div class="photo-face photo-face-back" aria-hidden="true">
+              <img
+                id="portrait-real"
+                data-src="assets/portrait-original.jpg"
+                alt=""
+                width="1706"
+                height="1280"
+                decoding="async"
+                draggable="false"
+              />
+            </div>
+          </div>
         </div>
         <div class="profile-meta">
           <div class="meta-block">
@@ -71,7 +87,7 @@
           </div>
           <div class="meta-block">
             <div class="meta-label">Research</div>
-            <div class="meta-value">Robot Learning · 3D Generation · Control</div>
+            <div class="meta-value">Robot Learning · World Models · Control</div>
           </div>
           <div class="meta-block">
             <div class="meta-label">Location</div>
@@ -97,7 +113,8 @@
           working directly with <strong>Prof. Hang Zhao</strong>. I first worked on scalable
           visual and geometric supervision for robot pretraining data, and I am currently working
           on cross-embodiment trajectory tracking via pretrained dynamics world models and
-          real-time model-based control, while expanding into 3D generative modeling and 3D diffusion.
+          real-time model-based control. Beyond robotics, I am also interested in 3D generation
+          and visual generative modeling.
         </p>
       </div>
     </section>
@@ -180,48 +197,9 @@
       </div>
     </section>
 
-    <section id="projects" class="section container">
-      <div class="section-heading">
-        <span>03</span>
-        <h2>Open-Source Projects</h2>
-      </div>
-
-      <div class="cards">
-        <article class="card">
-          <div class="card-topline">
-            <span class="tag">Open Source · 390+ Stars</span>
-            <span class="date">2026</span>
-          </div>
-          <h3>gpt-anime-denoise</h3>
-          <p>
-            Structure-preserving post-processing tool removing GPT-generated image artifacts
-            via Real-ESRGAN restoration and GPU L0 gradient smoothing.
-          </p>
-          <div class="card-actions">
-            <a href="https://github.com/CXP-2024/gpt-anime-denoise" target="_blank" rel="noreferrer">GitHub ↗</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-topline">
-            <span class="tag">Open Source · 100+ Stars</span>
-            <span class="date">2026</span>
-          </div>
-          <h3>cxp-character-forge</h3>
-          <p>
-            End-to-end 3D character asset workflow from a single illustration to animatable
-            Blender/MMD models (mesh generation, re-texturing, Houdini cloth simulation, and toon rendering).
-          </p>
-          <div class="card-actions">
-            <a href="https://github.com/CXP-2024/cxp-character-forge" target="_blank" rel="noreferrer">GitHub ↗</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
     <section id="publications" class="section container">
       <div class="section-heading">
-        <span>04</span>
+        <span>03</span>
         <h2>Publications</h2>
       </div>
 
@@ -246,7 +224,7 @@
 
     <section id="honors" class="section container">
       <div class="section-heading">
-        <span>05</span>
+        <span>04</span>
         <h2>Honors &amp; Education</h2>
       </div>
 
@@ -294,11 +272,90 @@
         </div>
       </div>
     </section>
+
+    <section id="projects" class="section container">
+      <div class="section-heading">
+        <span>05</span>
+        <h2>Selected Projects</h2>
+      </div>
+      <div class="section-body prose">
+        <p>A couple of recent open-source tools and workflows I have shared on GitHub:</p>
+        <p>
+          <strong><a href="https://github.com/CXP-2024/gpt-anime-denoise" target="_blank" rel="noreferrer">gpt-anime-denoise</a></strong> (390+ stars) —
+          Structure-preserving post-processing tool removing GPT-generated image artifacts via Real-ESRGAN restoration and GPU L0 gradient smoothing.
+        </p>
+        <p>
+          <strong><a href="https://github.com/CXP-2024/cxp-character-forge" target="_blank" rel="noreferrer">cxp-character-forge</a></strong> (100+ stars) —
+          End-to-end 3D character asset workflow from a single illustration to animatable Blender/MMD models.
+        </p>
+        <p class="compact">
+          More repositories are available on <a href="https://github.com/CXP-2024?tab=repositories" target="_blank" rel="noreferrer">GitHub ↗</a>.
+        </p>
+      </div>
+    </section>
   </main>
 
   <footer class="footer container">
     <span>© 2026 Changxun Pan</span>
     <span>Last updated December 2026</span>
   </footer>
+
+  <script>
+    (function () {
+      var box = document.getElementById('profile-photo');
+      var realImg = document.getElementById('portrait-real');
+      if (!box || !realImg) return;
+
+      var clicks = [];
+      var lastFlip = 0;
+      var loading = false;
+
+      function reveal() {
+        var backFace = realImg.parentElement;
+        if (!realImg.getAttribute('src')) {
+          if (loading) return;
+          loading = true;
+          realImg.src = realImg.getAttribute('data-src');
+          realImg.alt = 'Changxun Pan';
+          var done = function () {
+            loading = false;
+            backFace.setAttribute('aria-hidden', 'false');
+            box.classList.add('is-revealed');
+            lastFlip = Date.now();
+          };
+          if (realImg.decode) {
+            realImg.decode().then(done, done);
+          } else {
+            realImg.onload = done;
+            realImg.onerror = done;
+          }
+        } else {
+          backFace.setAttribute('aria-hidden', 'false');
+          box.classList.add('is-revealed');
+          lastFlip = Date.now();
+        }
+      }
+
+      box.addEventListener('click', function () {
+        var now = Date.now();
+        if (now - lastFlip < 450) return;
+
+        if (box.classList.contains('is-revealed')) {
+          box.classList.remove('is-revealed');
+          realImg.parentElement.setAttribute('aria-hidden', 'true');
+          clicks = [];
+          lastFlip = now;
+          return;
+        }
+
+        clicks = clicks.filter(function (t) { return now - t < 1200; });
+        clicks.push(now);
+        if (clicks.length >= 3) {
+          clicks = [];
+          reveal();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
